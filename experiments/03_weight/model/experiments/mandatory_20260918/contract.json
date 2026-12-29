@@ -1,0 +1,55 @@
+{
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "frozen_on": "2026-09-18",
+  "claim_boundary": "Post-primary synthetic follow-up. These experiments diagnose the reconstructed model and do not constitute recovered original evidence, physical validation, public release, or journal submission.",
+  "baseline": {
+    "primary_episodes": 384,
+    "write_policy": "Read-only; all new outputs stay under experiments/mandatory_20260918.",
+    "manifest": "baseline_manifest.json",
+    "source_snapshot": "source_snapshot"
+  },
+  "uniform_solver_rule": {
+    "rainflow_tolerance_USD": 1e-06,
+    "max_cuts": 160,
+    "primal_feasibility_tolerance": 1e-07,
+    "dual_feasibility_tolerance": 1e-07,
+    "secondary_tiebreak": null
+  },
+  "experiment_1_thermal_activity": {
+    "dates": ["2017-01-01", "2017-04-01", "2017-07-01", "2017-10-01"],
+    "regime": "heatwave_dr",
+    "seed": 41,
+    "modes": ["full_mean", "mean_contrast", "full"],
+    "load_multipliers": [0.75, 1.0, 1.25],
+    "ambient_additional_shifts_C": [0.0, 10.0, 20.0],
+    "cooling_resistance_multipliers": [1.0, 1.5, 2.0],
+    "cooling_policy": "Plant and controller use the same multiplier; larger values mean weaker cooling.",
+    "counterfactual": "At every receding-horizon solve, repeat the optimization from the same estimated state with hard thermal constraints disabled while retaining the thermal penalty.",
+    "activity_tolerance_C": 1e-05,
+    "near_limit_threshold_C": 1.0,
+    "action_change_threshold_kW": 0.0001,
+    "planned_penalty_reports": ["scenario_weighted_mean_USD", "maximum_scenario_USD"]
+  },
+  "experiment_2_mean_contrast": {
+    "comparison_modes": ["full_mean", "mean_contrast", "full"],
+    "definition": "mean(y) and sum((alpha-alpha_bar)*y)/sum((alpha-alpha_bar)^2)",
+    "measurement_matrix_rows": ["[alpha_bar, 1-alpha_bar]", "[1, -1]"],
+    "transformed_noise_covariance": "diag(sigma^2/16, sigma^2/sum((alpha-alpha_bar)^2))",
+    "covariance_calibration": {
+      "modes": ["scalar", "full_mean", "mean_contrast", "full"],
+      "process_scales": [0.01, 0.1, 1.0, 10.0, 100.0],
+      "measurement_scales": [0.25, 0.5, 1.0, 2.0, 4.0],
+      "selection_metric": "pooled fitting-trajectory Tj RMSE",
+      "fitting": {"cooling": [1.0, 1.4], "image_bias_C": [0.0, -2.0], "seeds": [131, 197], "excitation": "fit_profile"},
+      "evaluation": {"cooling": [1.2, 1.8], "image_bias_C": [0.0, -2.0], "seeds": [41, 73, 109], "excitation": "independent_eval_profile"}
+    }
+  },
+  "experiment_3_all_date_precision": {
+    "dates": ["2017-01-01", "2017-02-01", "2017-03-01", "2017-04-01", "2017-05-01", "2017-06-01", "2017-07-01", "2017-08-01", "2017-09-01", "2017-10-01", "2017-11-01", "2017-12-01"],
+    "regimes": ["ordinary", "heatwave_dr"],
+    "seeds": [41, 73],
+    "modes": ["scalar", "full_mean", "mean_contrast", "full"],
+    "planned_episodes": 192,
+    "reports": ["energy_adjusted_cost", "total_cost", "action_trace_changes", "rainflow_gap", "cut_limit_status"]
+  }
+}

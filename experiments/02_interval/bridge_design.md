@@ -1,0 +1,3 @@
+# Post hoc bridge | Separate from the primary grid
+
+The 66 pairs in decisions.csv showed first-step junction activation at 900 s and surface-plus-loss activation at 300 and 150 s. This adds a single intermediate interval of 450 s (32 steps over four hours) at the same 11 stress levels and both seeds, after seeing that pattern. It asks whether the predicted endpoint junction limit can be active while fast-mode retention is at least 0.1. The extra observation lies on the existing 150 s noise grid. Keep every result, including failures. No further interval search or stress extension is planned. This test is exploratory.

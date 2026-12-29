@@ -4,7 +4,19 @@ This repository contains the executable model, public input data, recorded inter
 
 The repository is deliberately code/data-only. It excludes the manuscript, supplementary text, figures, references, title page, cover letter, author information, reviewer correspondence, submission files, private workspace paths, and contact metadata.
 
-## Layout
+## Additional dispatch experiments
+
+The [experiment guide](experiments/README.md) contains a separate, self-contained set of inputs, scripts and recorded results. From a fresh clone, use the same Python environment as the baseline. Start with the linked data to inspect the findings without rerunning the optimizer.
+
+| Question | Experiment | Recorded results |
+| --- | --- | --- |
+| Can the first actions from two observers be exchanged on the same history? | [Action substitution](experiments/01_cross/) | [22 changed pairs](experiments/01_cross/results/selected22.csv) and [all 432 comparisons](experiments/01_cross/results/directions.csv) |
+| Which limit binds as the update interval and thermal stress vary? | [Interval and stress](experiments/02_interval/) | [Primary grid](experiments/02_interval/decisions.csv) and separate exploratory [interval](experiments/02_interval/bridge.csv) and [boundary](experiments/02_interval/boundary.csv) tests |
+| Does the operating-cost comparison depend on the temperature penalty? | [Temperature weights](experiments/03_weight/) | [Daily cost](experiments/03_weight/results/cost_summary.csv) and [action magnitudes](experiments/03_weight/results/action_scales.csv) |
+
+The original `PACKAGE_MANIFEST.json` describes the baseline package at assembly. [experiments/SHA256SUMS](experiments/SHA256SUMS) covers the additional experiment files.
+
+## Baseline layout
 
 - `*.py`, `config.json`, `plant_parameters.json`: model, observer, MPC, replay, and check code.
 - `data/`: the public hourly driver and derived quality-filtered tables.
@@ -35,7 +47,7 @@ From the repository root:
 .\.venv\Scripts\python.exe replay_physics.py runs/main/2017-07-01_heatwave_dr_full_41 --report replay_report.json
 ```
 
-Replay validates the recorded actions against the bundled synthetic plant and wear ledger. It does not re-solve the optimizer or turn a numerical gate into a pass. To regenerate omitted traces for a disposable copy, add `--write-traces`; generated `.npz` files are ignored by Git.
+Replay validates the recorded actions against the bundled synthetic plant and wear ledger. It does not re-solve the optimizer or turn a numerical gate into a pass. To regenerate omitted traces for a disposable copy, add `--write-traces`; keep generated physical traces out of commits.
 
 ## Scope and licensing
 

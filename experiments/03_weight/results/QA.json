@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "episodes": 288,
+  "optimal_solves": 27648,
+  "trips": 0,
+  "baseline_matches": 96,
+  "all_terminal_soc_within_1e_6": true,
+  "all_hard_bounds_enabled": true,
+  "abs_max": {
+    "terminal_SOC_error": 0.0,
+    "terminal_correction_USD": 0.0,
+    "Tj_peak_C": 90.10045496510776,
+    "max_rainflow_gap_USD": 9.968340915211815e-07,
+    "max_iterations": 73.0,
+    "ledger_error_USD": 1.1368683772161603e-13,
+    "max_penalty_USD": 0.6176937055055339,
+    "max_slack_difference_USD": 1.1430470097010307e-16,
+    "max_residual": 9.78904308723827e-08,
+    "max_simultaneous_kW": 0.0,
+    "max_nonanticipativity_kW": 3.3990044339217854e-10,
+    "max_action_execution_error_kW": 4.263256414560601e-14,
+    "ref_cost_error_USD": 0.0,
+    "ref_action_error_kW": 0.0
+  }
+}

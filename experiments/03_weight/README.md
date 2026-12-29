@@ -1,0 +1,23 @@
+# Temperature preference and the scale of action changes
+
+## Reproduce the comparison
+
+Use 64-bit Python 3.12 with the packages in `requirements.txt`. All model code, electrical inputs, fixed parameters and reference tables are included. No network request is made. Use the following commands from this folder with assertions enabled.
+
+- In a fresh clone, run `python -B run.py` followed by `python -B analyze.py`. Recorded CSV and JSON files are in `recorded_runs/`. The simulation regenerates the one-second arrays in `runs/`.
+- With a complete `runs/` tree already present, run `python -B analyze.py` to check the trajectories and regenerate the result tables.
+- For a fresh simulation, copy `model/`, `reference/`, `inputs.sha256`, `run.py` and `analyze.py` to an empty folder. Run `python -B run.py` and then `python -B analyze.py` there. The simulation starts three processes, limits BLAS to one thread per process and refuses to replace existing episodes. Allow 250 MB of output space.
+
+The model is the archived 12-date precision implementation. The wrapper sets only the temperature coefficient in each call and records an extra check of the planning penalty. It retains both 107 °C planning constraints, the 80 °C soft threshold, the 16-step maximum horizon, the terminal SOC target of 0.5, the original throughput term, the 160-cut limit and the USD 10⁻⁶ rainflow stopping tolerance. Each of the 288 day simulations uses its own evolving history. The 96 baseline runs repeat the archived design. The two additional weights give 192 new trajectories on the same dates.
+
+## Read the tables
+
+All new differences use Full spatial minus IR mean. Positive cost differences favor IR mean. The original comparator-minus-Full signs are preserved in `reference/`. File names use `full` for Full spatial and `full_mean` for IR mean.
+
+- `results/episodes.csv` reports each day's external ledger, terminal service, planned constraint activity and numerical checks. The energy trades, response shortfall, battery wear and converter wear enter the day ledger once. The planning penalty stays outside this ledger.
+- `results/seed_pairs.csv` pairs the two modes within weight, regime, date and noise seed. `date_differences.csv` averages the two paired differences for seeds 41 and 73 within each date. `cost_summary.csv` reports exact floating-point signs and descriptive percentile intervals for the mean from 20,000 resamples of the 12 dates per regime and coefficient, with seed 20260918. Tiny nonzero signs can reflect numerics.
+- `results/action_scales.csv` uses strict absolute power thresholds in kW. The two energy sums use all matched intervals, multiplying absolute and signed differences by 0.25 h respectively. Each closed-loop row spans 24 paired day trajectories. `command` and `executed` refer to requested and realized interval-average battery power. The 108 common-history commands use separate selected stress moments. Their energy equivalents describe hypothetical 15-minute holds. These aggregates cannot be interpreted as daily energy savings.
+- `results/thermal_checks.csv` pools 4,608 solver calls per regime and coefficient across both modes. Activity means a minimum planned margin at most 10⁻⁵ °C. The recorded diagnostics count forecasts exceeding 80 °C by more than 10⁻⁸ °C and nominal scenario-weighted penalties above USD 10⁻¹⁰. Penalty checks compare the weighted LP slack cost with the weighted positive excess reconstructed from predicted temperatures. Overlapping horizons are never added to the day ledger.
+- `results/QA.json` records maximum residuals and checks. Each `runs/` folder contains the archived-format metrics, per-interval data, solver checks, physical traces and `penalty.csv`. Python's original metrics format uses NaN for the unavailable bound-removal diagnostic, which is outside this experiment. `reference/baseline.zip` contains original metrics, solver checks and interval records. Exact cross-checks exclude elapsed times and the solver time column. Platform or solver changes may alter near-tied solutions and fail exact matching.
+
+The prepared hourly series uses [Open Power System Data, Household Data, version 2020-04-15](https://data.open-power-system-data.org/household_data/2020-04-15/) from CoSSMic, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The study derived hourly increments and quality flags and applied its own scaling. The archived data-processing license and the vendored rainflow 3.2.0 license are retained under `model/licenses` and `model/vendor`. `inputs.sha256` covers the archived source files and reference records.

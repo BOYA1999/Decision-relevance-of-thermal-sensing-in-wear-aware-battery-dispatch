@@ -1,0 +1,5 @@
+# Additional post hoc boundary check
+
+This separate analysis was added after both recorded grids had finished. It supersedes the earlier intention to stop at +30 K. It does not change the 66 original and 22 exploratory pairs. At +30 K, the largest sampled true junction temperature in the imposed history was 105.624692°C. Because the two-state model and initial state translate by the same increment as ambient, +31 K is the last integer additional shift for which both peaks are below 107°C. Check this directly for each seed at +31 and +32 K, and run 8 local pairs only at +31 K across 900, 450, 300 and 150 s. No new stress or interval selection follows this check.
+
+The prefix is imposed, regardless of the decision interval. This rule applies to true junction temperature only. It does not guarantee that the conservative surface-plus-loss predictor at all finer step starts lies below 107°C. Record this auxiliary quantity separately. For common first power, separate the effects of the initial junction and surface estimates on the first-step endpoint temperature through the first row of the exact state-transition matrix.

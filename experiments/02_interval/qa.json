@@ -1,0 +1,270 @@
+{
+  "primary": {
+    "pairs": 66,
+    "solves": 528,
+    "free_optimal": 264,
+    "fixed_optimal": 248,
+    "fixed_infeasible_by_solver_and_first_step": 16,
+    "prefix_peak_Tj_C": 105.62469163556574,
+    "max_residuals": {
+      "primal": 4.440892098500626e-16,
+      "dual_stationarity": 2.572153508922157e-13,
+      "dual_sign": 3.8190598009328267e-19,
+      "complementarity": 0.0,
+      "primal_dual_USD": 1.3322676295501878e-14,
+      "rainflow_gap_USD": 8.881784197001252e-16,
+      "terminal_kWh": 0.0,
+      "nonanticipativity": 7.105427357601002e-15,
+      "simultaneous_kW": 0.0
+    },
+    "counts": {
+      "(150, False)": {
+        "pairs": 22,
+        "both_active": 0,
+        "changed_pairs": 0,
+        "decisions": {
+          "within": 44
+        },
+        "max_abs_delta_kW": 0.0,
+        "nonzero_gap_range_USD": []
+      },
+      "(150, True)": {
+        "pairs": 22,
+        "both_active": 4,
+        "changed_pairs": 4,
+        "decisions": {
+          "within": 36,
+          "worse": 4,
+          "infeasible": 4
+        },
+        "max_abs_delta_kW": 0.14641431558585083,
+        "nonzero_gap_range_USD": [
+          0.00032896107796531737,
+          0.00039408202146695714
+        ]
+      },
+      "(300, False)": {
+        "pairs": 22,
+        "both_active": 0,
+        "changed_pairs": 0,
+        "decisions": {
+          "within": 44
+        },
+        "max_abs_delta_kW": 0.0,
+        "nonzero_gap_range_USD": []
+      },
+      "(300, True)": {
+        "pairs": 22,
+        "both_active": 4,
+        "changed_pairs": 4,
+        "decisions": {
+          "within": 36,
+          "worse": 4,
+          "infeasible": 4
+        },
+        "max_abs_delta_kW": 0.18999249329495882,
+        "nonzero_gap_range_USD": [
+          0.0002406001591648277,
+          0.001020241998427096
+        ]
+      },
+      "(900, False)": {
+        "pairs": 22,
+        "both_active": 0,
+        "changed_pairs": 0,
+        "decisions": {
+          "within": 44
+        },
+        "max_abs_delta_kW": 0.0,
+        "nonzero_gap_range_USD": []
+      },
+      "(900, True)": {
+        "pairs": 22,
+        "both_active": 8,
+        "changed_pairs": 8,
+        "decisions": {
+          "within": 28,
+          "infeasible": 8,
+          "worse": 8
+        },
+        "max_abs_delta_kW": 1.1939828789382148,
+        "nonzero_gap_range_USD": [
+          0.004279016349326703,
+          0.021412494296769502
+        ]
+      }
+    },
+    "baseline_max_abs_error_by_field": [
+      0.0,
+      2.842170943040401e-14,
+      1.4210854715202004e-14,
+      2.842170943040401e-14,
+      0.0,
+      2.842170943040401e-14
+    ]
+  },
+  "exploratory": {
+    "pairs": 22,
+    "solves": 176,
+    "free_optimal": 88,
+    "fixed_optimal": 84,
+    "fixed_infeasible_by_solver_and_first_step": 4,
+    "prefix_peak_Tj_C": 105.62469163556574,
+    "max_residuals": {
+      "primal": 3.3306690738754696e-16,
+      "dual_stationarity": 2.571436243706822e-13,
+      "dual_sign": 0.0,
+      "complementarity": 0.0,
+      "primal_dual_USD": 8.881784197001252e-15,
+      "rainflow_gap_USD": 4.440892098500626e-16,
+      "terminal_kWh": 0.0,
+      "nonanticipativity": 7.105427357601002e-15,
+      "simultaneous_kW": 0.0
+    },
+    "counts": {
+      "(450, False)": {
+        "pairs": 22,
+        "both_active": 0,
+        "changed_pairs": 0,
+        "decisions": {
+          "within": 44
+        },
+        "max_abs_delta_kW": 0.0,
+        "nonzero_gap_range_USD": []
+      },
+      "(450, True)": {
+        "pairs": 22,
+        "both_active": 4,
+        "changed_pairs": 4,
+        "decisions": {
+          "within": 36,
+          "worse": 4,
+          "infeasible": 4
+        },
+        "max_abs_delta_kW": 0.12159398628610063,
+        "nonzero_gap_range_USD": [
+          0.0005058780542555041,
+          0.000952993213738651
+        ]
+      }
+    }
+  },
+  "posthoc_boundary": {
+    "pairs": 8,
+    "solves": 64,
+    "free_optimal": 32,
+    "fixed_optimal": 24,
+    "fixed_infeasible_by_solver_and_first_step": 8,
+    "prefix_peak_Tj_C": 106.62469163556574,
+    "max_residuals": {
+      "primal": 1.4210854715202004e-14,
+      "dual_stationarity": 2.536509956067856e-14,
+      "dual_sign": 0.0,
+      "complementarity": 0.0,
+      "primal_dual_USD": 1.0658141036401503e-14,
+      "rainflow_gap_USD": 8.881784197001252e-16,
+      "terminal_kWh": 0.0,
+      "nonanticipativity": 7.105427357601002e-15,
+      "simultaneous_kW": 0.0
+    },
+    "counts": {
+      "(150, False)": {
+        "pairs": 2,
+        "both_active": 0,
+        "changed_pairs": 0,
+        "decisions": {
+          "within": 4
+        },
+        "max_abs_delta_kW": 0.0,
+        "nonzero_gap_range_USD": []
+      },
+      "(150, True)": {
+        "pairs": 2,
+        "both_active": 2,
+        "changed_pairs": 2,
+        "decisions": {
+          "worse": 2,
+          "infeasible": 2
+        },
+        "max_abs_delta_kW": 0.787373989917775,
+        "nonzero_gap_range_USD": [
+          0.0006416514307927557,
+          0.002420534814932651
+        ]
+      },
+      "(300, False)": {
+        "pairs": 2,
+        "both_active": 0,
+        "changed_pairs": 0,
+        "decisions": {
+          "within": 4
+        },
+        "max_abs_delta_kW": 0.0,
+        "nonzero_gap_range_USD": []
+      },
+      "(300, True)": {
+        "pairs": 2,
+        "both_active": 2,
+        "changed_pairs": 2,
+        "decisions": {
+          "infeasible": 2,
+          "worse": 2
+        },
+        "max_abs_delta_kW": 3.087121799791511,
+        "nonzero_gap_range_USD": [
+          0.00128017763810373,
+          0.018972867682010452
+        ]
+      },
+      "(450, False)": {
+        "pairs": 2,
+        "both_active": 0,
+        "changed_pairs": 0,
+        "decisions": {
+          "within": 4
+        },
+        "max_abs_delta_kW": 0.0,
+        "nonzero_gap_range_USD": []
+      },
+      "(450, True)": {
+        "pairs": 2,
+        "both_active": 2,
+        "changed_pairs": 2,
+        "decisions": {
+          "infeasible": 2,
+          "worse": 2
+        },
+        "max_abs_delta_kW": 1.1168807968549288,
+        "nonzero_gap_range_USD": [
+          0.005757584758911527,
+          0.010027867418493486
+        ]
+      },
+      "(900, False)": {
+        "pairs": 2,
+        "both_active": 0,
+        "changed_pairs": 0,
+        "decisions": {
+          "within": 4
+        },
+        "max_abs_delta_kW": 0.0,
+        "nonzero_gap_range_USD": []
+      },
+      "(900, True)": {
+        "pairs": 2,
+        "both_active": 2,
+        "changed_pairs": 2,
+        "decisions": {
+          "infeasible": 2,
+          "worse": 2
+        },
+        "max_abs_delta_kW": 1.1939828789382716,
+        "nonzero_gap_range_USD": [
+          0.012832359663408788,
+          0.0214514425407204
+        ]
+      }
+    }
+  },
+  "status": "PASS"
+}
