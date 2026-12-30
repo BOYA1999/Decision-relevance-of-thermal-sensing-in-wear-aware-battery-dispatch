@@ -4,12 +4,14 @@ This repository contains the executable model, public input data, recorded inter
 
 The repository is deliberately code/data-only. It excludes the manuscript, supplementary text, figures, references, title page, cover letter, author information, reviewer correspondence, submission files, private workspace paths, and contact metadata.
 
-## Additional dispatch experiments
+## Observer and dispatch experiments
 
-The [experiment guide](experiments/README.md) contains a separate, self-contained set of inputs, scripts and recorded results. From a fresh clone, use the same Python environment as the baseline. Start with the linked data to inspect the findings without rerunning the optimizer.
+Read the linked records to inspect the results. To repeat the calculations, follow the [experiment guide](experiments/README.md) in a fresh clone using the baseline Python environment.
 
 | Question | Experiment | Recorded results |
 | --- | --- | --- |
+| How do junction estimates and predictions compare under cooling mismatch? | [Independent observer evaluation](experiments/04_observer/) | [Table 3 scores](experiments/04_observer/results/observer_mismatch_control_metrics_by_seed.csv) and [averages](experiments/04_observer/results/observer_mismatch_control_metrics_summary.csv) |
+| Does removing hard thermal limits change the cost of retaining the constrained action? | [361 bound-removal tests](experiments/05_bound_removal/) | [Original pairs](experiments/05_bound_removal/results/fixed_action_certificates.csv) and [dual audit](experiments/05_bound_removal/results/dual_gaps.csv) |
 | Can the first actions from two observers be exchanged on the same history? | [Action substitution](experiments/01_cross/) | [22 changed pairs](experiments/01_cross/results/selected22.csv) and [all 432 comparisons](experiments/01_cross/results/directions.csv) |
 | Which limit binds as the update interval and thermal stress vary? | [Interval and stress](experiments/02_interval/) | [Primary grid](experiments/02_interval/decisions.csv) and separate exploratory [interval](experiments/02_interval/bridge.csv) and [boundary](experiments/02_interval/boundary.csv) tests |
 | Does the operating-cost comparison depend on the temperature penalty? | [Temperature weights](experiments/03_weight/) | [Daily cost](experiments/03_weight/results/cost_summary.csv) and [action magnitudes](experiments/03_weight/results/action_scales.csv) |
@@ -51,4 +53,6 @@ Replay validates the recorded actions against the bundled synthetic plant and we
 
 ## Scope and licensing
 
-The public driver is Open Power System Data, Household Data version 2020-04-15, derived from CoSSMic and distributed under CC BY 4.0. See `DATA_PROVENANCE.md` and `licenses/`. The vendored rainflow implementation retains its MIT notice. No new project-wide license is asserted for the newly written study code; add an author-approved license before making a public repository if one is desired.
+- The study code is distributed under the [MIT License](LICENSE). The root license contains the copyright notice.
+- The electrical data come from [Open Power System Data, Household Data, 2020-04-15](https://data.open-power-system-data.org/household_data/2020-04-15/), originally from CoSSMic, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [data provenance](DATA_PROVENANCE.md) and the [source manifest](data/source_manifest.json) for attribution and processing.
+- The [upstream processing software](licenses/OPSD_Household_Data_MIT.txt) and [rainflow implementation](vendor/LICENSE.txt) retain their respective MIT notices. Copies in the experiment directories preserve these notices.
